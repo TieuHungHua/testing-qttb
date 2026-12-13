@@ -1,0 +1,49 @@
+{
+  "runner": "Vitest 3.2.4",
+  "startedAt": "2026-12-14T01:10:44+07:00",
+  "durationSeconds": 41.99,
+  "summary": {
+    "files": 7,
+    "total": 107,
+    "passed": 107,
+    "failed": 0,
+    "skipped": 0
+  },
+  "files": [
+    {
+      "file": "-page-route-smoke.test.ts",
+      "passed": 71,
+      "total": 71
+    },
+    {
+      "file": "asset-lock.test.ts",
+      "passed": 10,
+      "total": 10
+    },
+    {
+      "file": "dashboard-work.test.tsx",
+      "passed": 1,
+      "total": 1
+    },
+    {
+      "file": "portal-client.test.ts",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "file": "supplier-portal.test.ts",
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "file": "draft-form.functional.test.tsx",
+      "passed": 3,
+      "total": 3
+    },
+    {
+      "file": "submit-bid-modal.functional.test.tsx",
+      "passed": 2,
+      "total": 2
+    }
+  ]
+}

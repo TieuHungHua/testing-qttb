@@ -5,7 +5,8 @@ Mã nguồn kiểm thử đồ án UniAsset (Quản trị thiết bị). Có 43 
 - [Frontend và Vitest](hcmussh-qttb-fe/src/)
 - [Playwright](hcmussh-qttb-fe/e2e/)
 - [Backend và SQL](qttb-be/test/)
-- [Báo cáo kết quả kiểm thử](https://uniasset-bao-cao-kiem-thu-2026.hieu-hoang-1685.chatgpt.site/)
+- [Kết quả kiểm thử trên GitHub](KET_QUA_KIEM_THU.md)
+- [Báo cáo kiểm thử dạng web](https://uniasset-bao-cao-kiem-thu-2026.hieu-hoang-1685.chatgpt.site/)
 
 Bản này giữ cấu trúc thư mục frontend và backend để đối chiếu với hai project gốc.
 Các tệp test gọi module của ứng dụng, vì vậy khi chạy cần có hai project cùng các dependency tương ứng.
