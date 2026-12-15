@@ -1,6 +1,6 @@
 # testing-qttb
 
-Mã nguồn kiểm thử đồ án UniAsset (Quản trị thiết bị). Có 43 tệp mã nguồn, cấu hình và hỗ trợ để xem trực tiếp trên GitHub.
+Mã nguồn và kết quả kiểm thử đồ án UniAsset (Quản trị thiết bị).
 
 - [Frontend và Vitest](hcmussh-qttb-fe/src/)
 - [Playwright](hcmussh-qttb-fe/e2e/)
@@ -28,6 +28,18 @@ và E2E_PROBE_ACCOUNTS là mảng JSON các cặp [email, mật khẩu] cho kị
 Các giá trị đăng nhập được đọc từ biến môi trường trong bản chia sẻ.
 
 ## Backend
+
+### Unit test theo module
+
+Bộ kiểm thử gồm 126 testcase cho Quản lý tài sản, Ngân sách, Mua sắm, Đấu thầu, Kho và Hợp đồng. Sao chép các tệp trong [qttb-be/test](qttb-be/test/) vào thư mục `test` của project backend đã cài dependency, rồi chạy từ thư mục gốc của backend.
+
+```powershell
+node .\test\run-module-unit-tests.cjs
+```
+
+Thêm mã module `asset`, `budget`, `procurement`, `bidding`, `warehouse` hoặc `contract` sau lệnh để chạy riêng. Bộ này mô phỏng các truy vấn và không cần khởi động backend, kết nối database hoặc đăng nhập. [Kết quả terminal](ket-qua/unit-tests-backend.txt)
+
+### Tích hợp và độ phủ
 
 Từ project qttb-be, chạy `npm run test:asset-movement` cho luồng nghiệp vụ tài sản.
 Dùng `npm run test:asset-movement:coverage` hoặc `npm run test:md-asset:coverage`

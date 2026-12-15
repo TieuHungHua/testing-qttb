@@ -82,3 +82,16 @@ test('allocation rejects empty, duplicate or zero weights', () => {
     assert.throws(() => money.allocateVnd('10', [{ id: 'a', weight: '1' }, { id: 'a', weight: '1' }]), errors.ValidationError);
     assert.throws(() => money.allocateVnd('10', [{ id: 'a', weight: '0' }]), errors.ValidationError);
 });
+
+test('equal remainders use the same allocation regardless of input order', () => {
+    const weights = [{ id: 'b', weight: '1' }, { id: 'a', weight: '1' }];
+    const amounts = (rows) => Object.fromEntries(money.allocateVnd('1', rows).map(({ id, amount }) => [id, amount]));
+    assert.deepEqual(amounts(weights), { a: '1', b: '0' });
+    assert.deepEqual(amounts([...weights].reverse()), { a: '1', b: '0' });
+});
+
+test('zero-total allocation preserves every detail line with a zero amount', () => {
+    assert.deepEqual(money.allocateVnd('0', [{ id: 'a', weight: '1' }, { id: 'b', weight: '2' }]), [
+        { id: 'a', amount: '0' }, { id: 'b', amount: '0' },
+    ]);
+});
